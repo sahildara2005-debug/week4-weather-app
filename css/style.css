@@ -1,0 +1,1109 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Color Palette */
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+    --color-success: #34d399;
+    
+    /* Layout Constants */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease;
+    --border-radius-xl: 28px;
+    --border-radius-lg: 20px;
+    --border-radius-md: 14px;
+    --border-radius-sm: 8px;
+}
+
+/* Dark Theme Variables (Active by default) */
+:root.dark-theme {
+    --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%);
+    --bg-overlay: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.6));
+    --glass-bg: rgba(17, 24, 39, 0.6);
+    --glass-bg-accent: rgba(30, 41, 59, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-focus: rgba(59, 130, 246, 0.5);
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --text-muted: #64748b;
+    --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+    --input-bg: rgba(15, 23, 42, 0.6);
+    --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+    --btn-secondary-hover: rgba(255, 255, 255, 0.12);
+    --item-hover: rgba(255, 255, 255, 0.04);
+}
+
+/* Light Theme Variables */
+:root.light-theme {
+    --bg-gradient: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 50%, #f0fdf4 100%);
+    --bg-overlay: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.5));
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-bg-accent: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-border-focus: rgba(59, 130, 246, 0.4);
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    --text-muted: #94a3b8;
+    --card-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.08);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --btn-secondary-bg: rgba(15, 23, 42, 0.05);
+    --btn-secondary-hover: rgba(15, 23, 42, 0.1);
+    --item-hover: rgba(15, 23, 42, 0.04);
+}
+
+/* Dynamic Weather Background Overlays */
+body.weather-bg-clear-day { --bg-gradient: linear-gradient(135deg, #38bdf8 0%, #0369a1 100%); }
+body.weather-bg-clear-night { --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); }
+body.weather-bg-clouds { --bg-gradient: linear-gradient(135deg, #64748b 0%, #334155 100%); }
+body.weather-bg-rain { --bg-gradient: linear-gradient(135deg, #475569 0%, #1e293b 100%); }
+body.weather-bg-snow { --bg-gradient: linear-gradient(135deg, #94a3b8 0%, #475569 100%); }
+body.weather-bg-thunderstorm { --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+body.weather-bg-mist { --bg-gradient: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); }
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--bg-overlay);
+    z-index: 0;
+    pointer-events: none;
+}
+
+button, input {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    outline: none;
+    border: none;
+    background: none;
+}
+
+/* ==========================================================================
+   GLASSMORPHISM UTILITIES
+   ========================================================================== */
+
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: var(--transition-smooth);
+}
+
+.glass-panel-accent {
+    background: var(--glass-bg-accent);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE
+   ========================================================================== */
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex-grow: 1;
+}
+
+/* Header styling */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    margin-top: 8px;
+}
+
+.logo-section h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Main Dashboard layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   CONTROLS & COMPONENT STYLING
+   ========================================================================== */
+
+/* Buttons */
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-icon:hover {
+    background: var(--btn-secondary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-icon:active {
+    transform: translateY(0);
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: var(--transition-fast);
+}
+
+/* Unit toggle switch */
+.unit-toggle {
+    display: flex;
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.unit-btn {
+    width: 40px;
+    height: 38px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 2;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.unit-btn.active {
+    color: #fff;
+    background: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* ==========================================================================
+   SEARCH SYSTEM
+   ========================================================================== */
+
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    padding: 4px 4px 4px 18px;
+    border-radius: 26px;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    transition: var(--transition-smooth);
+}
+
+.search-bar:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.search-bar input {
+    flex-grow: 1;
+    padding: 10px 0;
+    font-size: 15px;
+    background: transparent;
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.search-btn:hover {
+    background: var(--color-primary-hover);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Autocomplete suggestion drop-down */
+.autocomplete-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 100;
+    overflow: hidden;
+    display: none;
+}
+
+.autocomplete-list {
+    list-style: none;
+    padding: 6px 0;
+}
+
+.autocomplete-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-fast);
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+    background: var(--item-hover);
+}
+
+.autocomplete-item .city-name {
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.autocomplete-item .region-country {
+    font-size: 12px;
+    color: var(--text-sub);
+}
+
+/* ==========================================================================
+   FAVORITES PANEL
+   ========================================================================== */
+
+.favorites-panel {
+    padding: 24px;
+}
+
+.favorites-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.favorites-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.favorites-header h3 svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--color-warning);
+}
+
+.favorites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Custom scrollbars */
+.favorites-list::-webkit-scrollbar,
+.forecast-grid::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.favorites-list::-webkit-scrollbar-thumb,
+.forecast-grid::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 3px;
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--border-radius-md);
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.favorite-item:hover {
+    background: var(--btn-secondary-hover);
+    transform: translateX(4px);
+}
+
+.favorite-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.favorite-item-name {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.favorite-item-country {
+    font-size: 11px;
+    color: var(--text-sub);
+}
+
+.btn-remove-favorite {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-remove-favorite:hover {
+    color: var(--color-error);
+    background: rgba(248, 113, 113, 0.1);
+}
+
+.btn-remove-favorite svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.empty-favorites {
+    text-align: center;
+    padding: 24px 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   CURRENT WEATHER CARD
+   ========================================================================== */
+
+.weather-card-hero {
+    position: relative;
+    padding: 28px;
+    overflow: hidden;
+}
+
+.weather-card-hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.weather-hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 1;
+    position: relative;
+}
+
+.location-info h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.location-info .date-string {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+.btn-favorite-toggle {
+    color: var(--text-muted);
+}
+
+.btn-favorite-toggle.active {
+    color: var(--color-warning);
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.3));
+}
+
+.weather-hero-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 32px 0 20px 0;
+    z-index: 1;
+    position: relative;
+}
+
+.temp-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.current-temp-value {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.weather-desc-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-sub);
+    text-transform: capitalize;
+    margin-top: 8px;
+}
+
+.weather-hero-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 18px;
+    z-index: 1;
+    position: relative;
+}
+
+.hero-footer-item {
+    font-size: 14px;
+    color: var(--text-sub);
+}
+
+.hero-footer-item strong {
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   METRICS GRID
+   ========================================================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.metric-tile {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.metric-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--btn-secondary-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+}
+
+.metric-icon-box svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.metric-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5-DAY FORECAST SECTION
+   ========================================================================== */
+
+.forecast-section {
+    padding: 24px;
+}
+
+.forecast-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-sub);
+    margin-bottom: 18px;
+}
+
+.forecast-grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.forecast-card {
+    flex: 1;
+    min-width: 120px;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    transition: var(--transition-smooth);
+}
+
+.forecast-card:hover {
+    background: var(--btn-secondary-hover);
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+}
+
+.forecast-day {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.forecast-date {
+    font-size: 11px;
+    color: var(--text-sub);
+}
+
+.forecast-temps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.temp-max-val {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.temp-min-val {
+    color: var(--text-sub);
+}
+
+.forecast-cond {
+    font-size: 11px;
+    color: var(--text-sub);
+    text-transform: capitalize;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+}
+
+/* ==========================================================================
+   SKELETON LOADING & INTERACTIVE LAYERS
+   ========================================================================== */
+
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.05) 20%,
+        rgba(255, 255, 255, 0.1) 60%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-load 1.6s infinite;
+}
+
+.light-theme .shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.03) 20%,
+        rgba(0, 0, 0, 0.08) 60%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    background-size: 200% 100%;
+}
+
+@keyframes shimmer-load {
+    0% { background-position: 50% 0; }
+    100% { background-position: -150% 0; }
+}
+
+.skeleton-text {
+    height: 16px;
+    border-radius: 4px;
+    background-color: var(--btn-secondary-bg);
+}
+
+.skeleton-text.header { height: 26px; width: 60%; }
+.skeleton-text.sub { height: 14px; width: 40%; margin-top: 8px; }
+.skeleton-text.temp { height: 64px; width: 100px; margin-top: 12px; }
+.skeleton-text.icon { height: 70px; width: 70px; border-radius: 50%; }
+
+/* Loading State Overlays */
+#loading-overlay {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 60px;
+    text-align: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--glass-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+#loading-overlay p {
+    font-size: 15px;
+    color: var(--text-sub);
+}
+
+/* ==========================================================================
+   ERROR LAYERS
+   ========================================================================== */
+
+#error-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.error-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--color-error);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-icon-box svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+}
+
+.error-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.error-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+.btn-retry {
+    padding: 10px 24px;
+    border-radius: 20px;
+    background: var(--color-primary);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-retry:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   MODAL DIALOG (API KEY CONFIG)
+   ========================================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-dialog {
+    width: 90%;
+    max-width: 460px;
+    padding: 28px;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-backdrop.active .modal-dialog {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.modal-close {
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: var(--transition-fast);
+}
+
+.modal-close:hover {
+    color: var(--text-main);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-body p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.5;
+}
+
+.api-key-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.api-key-input-wrapper input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--border-radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    font-size: 14px;
+}
+
+.api-key-input-wrapper input:focus {
+    border-color: var(--color-primary);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn-modal {
+    padding: 10px 20px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-modal-cancel {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-modal-cancel:hover {
+    background: var(--btn-secondary-hover);
+}
+
+.btn-modal-submit {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-modal-submit:hover {
+    background: var(--color-primary-hover);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+    z-index: 1;
+}
+
+footer a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   HELPER UTILITY CLASSES
+   ========================================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   HOURLY FORECAST CAROUSEL
+   ========================================================================== */
+
+.hourly-forecast-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+}
+
+.hourly-card {
+    flex: 0 0 90px;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    transition: var(--transition-smooth);
+}
+
+.hourly-card:hover {
+    background: var(--btn-secondary-hover);
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+}
+
+.hourly-time {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-sub);
+}
+
+.hourly-temp {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Smaller weather icons for hourly card */
+.hourly-card .weather-icon-wrapper {
+    width: 44px;
+    height: 44px;
+}
+.hourly-card .wi-clear { width: 24px; height: 24px; }
+.hourly-card .wi-clear::before { top: -3px; left: -3px; right: -3px; bottom: -3px; border-width: 1px; }
+.hourly-card .wi-clouds, .hourly-card .wi-rain-cloud, .hourly-card .wi-thunderstorm-cloud, .hourly-card .wi-snow-cloud { width: 28px; height: 16px; border-radius: 8px; }
+.hourly-card .wi-clouds::before, .hourly-card .wi-rain-cloud::before, .hourly-card .wi-thunderstorm-cloud::before, .hourly-card .wi-snow-cloud::before { width: 14px; height: 14px; top: -7px; left: 4px; }
+.hourly-card .wi-clouds::after, .hourly-card .wi-rain-cloud::after, .hourly-card .wi-thunderstorm-cloud::after, .hourly-card .wi-snow-cloud::after { width: 10px; height: 10px; top: -3px; right: 4px; }
+.hourly-card .wi-rain-drops { top: 18px; }
+.hourly-card .wi-drop { width: 1px; height: 4px; }
+.hourly-card .wi-lightning { width: 6px; height: 10px; top: 15px; left: calc(50% - 3px); }
+.hourly-card .wi-snowflakes { top: 18px; }
+.hourly-card .wi-flake { width: 2px; height: 2px; }
+.hourly-card .wi-mist { width: 26px; height: 18px; }
+.hourly-card .wi-mist-line { height: 1px; }
+
+/* ==========================================================================
+   WEATHER RADAR MAP OVERLAY STYLINGS
+   ========================================================================== */
+
+.btn-map-layer {
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--glass-border);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    color: var(--text-sub);
+}
+
+.btn-map-layer:hover {
+    background: var(--btn-secondary-hover);
+    color: var(--text-main);
+}
+
+.btn-map-layer.active {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+/* Leaflet Container Styling */
+.leaflet-container {
+    font-family: inherit !important;
+}
+
+.dark-theme .leaflet-bar {
+    border: 1px solid var(--glass-border) !important;
+}
+
+.dark-theme .leaflet-bar a {
+    background-color: var(--glass-bg-accent) !important;
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.dark-theme .leaflet-bar a:hover {
+    background-color: var(--btn-secondary-hover) !important;
+}
+
+.light-theme .leaflet-bar {
+    border: 1px solid var(--glass-border) !important;
+}
+
+.light-theme .leaflet-bar a {
+    background-color: var(--glass-bg-accent) !important;
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.light-theme .leaflet-bar a:hover {
+    background-color: var(--btn-secondary-hover) !important;
+}
+

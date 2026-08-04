@@ -1,0 +1,177 @@
+/* ==========================================================================
+   RESPONSIVE LAYOUT ADJUSTMENTS
+   ========================================================================== */
+
+/* 1. Large Tablets and Small Desktops (max-width: 992px) */
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Stack sidebar on top of main content */
+        gap: 20px;
+    }
+
+    .sidebar {
+        flex-direction: column;
+    }
+
+    .favorites-panel {
+        order: 2; /* Move favorites below search if stacked */
+    }
+}
+
+/* 2. Portrait Tablets and Large Mobiles (max-width: 768px) */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    header {
+        padding: 12px 16px;
+    }
+
+    .logo-section h1 {
+        font-size: 20px;
+    }
+
+    .weather-card-hero {
+        padding: 20px;
+    }
+
+    .current-temp-value {
+        font-size: 60px;
+    }
+
+    /* Shift metrics grid to 2 columns */
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .metric-tile {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    /* Ensure forecast cards scroll nicely horizontally */
+    .forecast-grid {
+        padding-bottom: 12px;
+    }
+    
+    .forecast-card {
+        min-width: 110px;
+    }
+}
+
+/* 3. Small Mobiles (max-width: 480px) */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        text-align: center;
+        padding: 12px 8px;
+    }
+
+    .logo-section h1 {
+        font-size: 22px;
+    }
+
+    .header-controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .search-bar {
+        padding-left: 14px;
+    }
+
+    .search-bar input {
+        font-size: 14px;
+        padding: 8px 0;
+    }
+
+    /* Weather Hero adjustments */
+    .weather-hero-body {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin: 20px 0;
+        gap: 16px;
+    }
+
+    .current-temp-value {
+        font-size: 56px;
+    }
+
+    .weather-desc-text {
+        font-size: 16px;
+    }
+
+    .weather-hero-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding-top: 14px;
+    }
+
+    /* Metrics Grid down to single column on very small phones, or stay at 2 columns with reduced padding */
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .metric-tile {
+        padding: 14px;
+    }
+
+    /* Autocomplete alignment */
+    .autocomplete-item {
+        padding: 10px 14px;
+    }
+
+    .favorites-panel {
+        padding: 16px;
+    }
+
+    .forecast-section {
+        padding: 16px;
+    }
+    
+    .forecast-card {
+        padding: 16px 8px;
+        min-width: 100px;
+    }
+
+    /* Modals should fit mobile screens */
+    .modal-dialog {
+        padding: 20px;
+        width: 95%;
+    }
+}
+
+/* 4. Touch target adjustments for hover states on touch screens */
+@media (hover: none) {
+    .btn-icon:hover,
+    .search-btn:hover,
+    .favorite-item:hover,
+    .forecast-card:hover,
+    .btn-retry:hover,
+    .btn-modal:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    
+    .favorite-item:hover {
+        background: var(--btn-secondary-bg) !important;
+    }
+    
+    .forecast-card:hover {
+        background: var(--btn-secondary-bg) !important;
+        border-color: var(--glass-border) !important;
+    }
+}

@@ -1,0 +1,350 @@
+/* ==========================================================================
+   PURE CSS WEATHER ICONS
+   Custom modern shapes and micro-animations for high-fidelity rendering.
+   ========================================================================== */
+
+.weather-icon-wrapper {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes rain {
+    0% { transform: translateY(-10px); opacity: 0; }
+    50% { opacity: 0.9; }
+    100% { transform: translateY(18px); opacity: 0; }
+}
+
+@keyframes lightning {
+    0%, 100% { opacity: 0.1; }
+    40%, 60% { opacity: 0.1; }
+    50% { opacity: 1; filter: drop-shadow(0 0 10px var(--color-warning, #f5b041)); }
+}
+
+@keyframes snow {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+    50% { opacity: 0.9; }
+    100% { transform: translateY(22px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes mist {
+    0%, 100% { transform: translateX(-4px); opacity: 0.4; }
+    50% { transform: translateX(4px); opacity: 0.8; }
+}
+
+/* 1. Clear Sky (Sun) */
+.wi-clear {
+    width: 52px;
+    height: 52px;
+    background: radial-gradient(circle, #ffe066 30%, #f5b041 90%);
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(245, 176, 65, 0.65);
+    animation: spin 20s linear infinite;
+    position: relative;
+}
+.wi-clear::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: -8px; right: -8px; bottom: -8px;
+    border: 2px dashed rgba(245, 176, 65, 0.4);
+    border-radius: 50%;
+}
+
+/* 2. Clouds */
+.wi-clouds {
+    width: 64px;
+    height: 36px;
+    background: #e2e8f0;
+    border-radius: 18px;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+.wi-clouds::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    top: -16px;
+    left: 10px;
+}
+.wi-clouds::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    top: -8px;
+    right: 10px;
+}
+
+/* Dark mode overrides for cloud body color */
+.dark-theme .wi-clouds,
+.dark-theme .wi-clouds::before,
+.dark-theme .wi-clouds::after {
+    background: #94a3b8;
+}
+
+/* 3. Rain */
+.wi-rain {
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+.wi-rain-cloud {
+    width: 64px;
+    height: 36px;
+    background: #64748b;
+    border-radius: 18px;
+    position: relative;
+    z-index: 2;
+}
+.wi-rain-cloud::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: #64748b;
+    border-radius: 50%;
+    top: -16px;
+    left: 10px;
+}
+.wi-rain-cloud::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #64748b;
+    border-radius: 50%;
+    top: -8px;
+    right: 10px;
+}
+.wi-rain-drops {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-evenly;
+    z-index: 1;
+}
+.wi-drop {
+    width: 3px;
+    height: 10px;
+    background: #38bdf8;
+    border-radius: 30%;
+    animation: rain 1.2s linear infinite;
+}
+.wi-drop:nth-child(1) { animation-delay: 0s; }
+.wi-drop:nth-child(2) { animation-delay: 0.3s; }
+.wi-drop:nth-child(3) { animation-delay: 0.6s; }
+.wi-drop:nth-child(4) { animation-delay: 0.1s; }
+.wi-drop:nth-child(5) { animation-delay: 0.4s; }
+
+/* 4. Thunderstorm */
+.wi-thunderstorm {
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+.wi-thunderstorm-cloud {
+    width: 64px;
+    height: 36px;
+    background: #334155;
+    border-radius: 18px;
+    position: relative;
+    z-index: 2;
+}
+.wi-thunderstorm-cloud::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: #334155;
+    border-radius: 50%;
+    top: -16px;
+    left: 10px;
+}
+.wi-thunderstorm-cloud::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #334155;
+    border-radius: 50%;
+    top: -8px;
+    right: 10px;
+}
+.wi-lightning {
+    position: absolute;
+    width: 14px;
+    height: 24px;
+    background: #fbbf24;
+    clip-path: polygon(60% 0%, 0% 55%, 50% 55%, 30% 100%, 100% 40%, 45% 40%);
+    top: 34px;
+    left: calc(50% - 7px);
+    z-index: 1;
+    animation: lightning 1.6s ease-in-out infinite;
+}
+
+/* 5. Snow */
+.wi-snow {
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+.wi-snow-cloud {
+    width: 64px;
+    height: 36px;
+    background: #cbd5e1;
+    border-radius: 18px;
+    position: relative;
+    z-index: 2;
+}
+.wi-snow-cloud::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    top: -16px;
+    left: 10px;
+}
+.wi-snow-cloud::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    top: -8px;
+    right: 10px;
+}
+.wi-snowflakes {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-evenly;
+    z-index: 1;
+}
+.wi-flake {
+    width: 5px;
+    height: 5px;
+    background: #f8fafc;
+    border-radius: 50%;
+    animation: snow 2s linear infinite;
+    opacity: 0;
+    box-shadow: 0 0 2px rgba(255,255,255,0.8);
+}
+.wi-flake:nth-child(1) { animation-delay: 0s; }
+.wi-flake:nth-child(2) { animation-delay: 0.4s; }
+.wi-flake:nth-child(3) { animation-delay: 0.8s; }
+.wi-flake:nth-child(4) { animation-delay: 0.2s; }
+.wi-flake:nth-child(5) { animation-delay: 0.6s; }
+
+/* 6. Mist / Fog */
+.wi-mist {
+    width: 54px;
+    height: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.wi-mist-line {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #94a3b8, transparent);
+    border-radius: 2px;
+    animation: mist 3s ease-in-out infinite;
+}
+.wi-mist-line:nth-child(1) { width: 100%; animation-delay: 0s; }
+.wi-mist-line:nth-child(2) { width: 80%; animation-delay: 0.4s; margin-left: 10%; }
+.wi-mist-line:nth-child(3) { width: 90%; animation-delay: 0.8s; margin-left: 5%; }
+
+/* ==========================================================================
+   MINI SIZES FOR FORECAST CARDS
+   ========================================================================== */
+
+.forecast-card .weather-icon-wrapper {
+    width: 48px;
+    height: 48px;
+}
+.forecast-card .wi-clear {
+    width: 26px;
+    height: 26px;
+    box-shadow: 0 0 12px rgba(245, 176, 65, 0.5);
+}
+.forecast-card .wi-clear::before {
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border-width: 1px;
+}
+.forecast-card .wi-clouds,
+.forecast-card .wi-rain-cloud,
+.forecast-card .wi-thunderstorm-cloud,
+.forecast-card .wi-snow-cloud {
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+}
+.forecast-card .wi-clouds::before,
+.forecast-card .wi-rain-cloud::before,
+.forecast-card .wi-thunderstorm-cloud::before,
+.forecast-card .wi-snow-cloud::before {
+    width: 16px;
+    height: 16px;
+    top: -8px;
+    left: 5px;
+}
+.forecast-card .wi-clouds::after,
+.forecast-card .wi-rain-cloud::after,
+.forecast-card .wi-thunderstorm-cloud::after,
+.forecast-card .wi-snow-cloud::after {
+    width: 12px;
+    height: 12px;
+    top: -4px;
+    right: 5px;
+}
+.forecast-card .wi-rain-drops {
+    top: 20px;
+}
+.forecast-card .wi-drop {
+    width: 1.5px;
+    height: 5px;
+}
+.forecast-card .wi-lightning {
+    width: 8px;
+    height: 12px;
+    top: 17px;
+    left: calc(50% - 4px);
+}
+.forecast-card .wi-snowflakes {
+    top: 20px;
+}
+.forecast-card .wi-flake {
+    width: 2.5px;
+    height: 2.5px;
+}
+.forecast-card .wi-mist {
+    width: 32px;
+    height: 22px;
+}
+.forecast-card .wi-mist-line {
+    height: 1.5px;
+}
